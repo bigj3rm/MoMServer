@@ -163,11 +163,28 @@ You can pass a custom game config as the first argument:
 ### Client on Linux
 
 The game client (`Client.pyw`) requires `pytge` (Torque Game Engine Python
-bindings). Building those from source on Linux is non-trivial. Alternatively
-you can run the Windows client against the Linux server via Wine, or on a
-Windows machine that points `master.minionsofmirth.net` at your Linux server's
-IP (see [Running the original MoM client](#running-the-original-mom-client)
-above).
+bindings), which is a compiled C extension that must be built from the Torque
+Engine source.
+
+Once `pytge` is on your `PYTHONPATH`, use the provided helper script:
+
+```bash
+./run_client_arch.sh
+```
+
+The script checks for `python2`, `pytge`, and the game files before launching
+`Client.pyw` with the correct environment.  If `pytge` is not found it prints
+step-by-step build instructions.
+
+**Easier alternative:** run the Windows MoM client via Wine:
+
+```bash
+wine 'C:\Program Files (x86)\MinionsOfMirthUW\Mirth.exe'
+```
+
+Or run the client on a Windows machine and point `master.minionsofmirth.net`
+at your Linux server's IP (see
+[Running the original MoM client](#running-the-original-mom-client) above).
 
 ## What's not working?
 * Grants - They're not in the TMMOKit, and it's not something I remember from when I used to play... Seems to allow you to be gifted money, monsters... Maybe a GM tool?
