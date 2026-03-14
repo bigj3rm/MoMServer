@@ -10,7 +10,9 @@ Ideally you'd only run this with people you trust, over a VPN if you wanted to d
 ## Requirements
 * Windows install of Minions of Mirth (Run the game and update it)
 
-Note: I'm looking at a Linux install, but it's non-trivial (requires building Torque Game Engine from source)
+Note: The **server** can run on Linux without the Torque Engine. The game
+**client** and WorldServer require `pytge`/`pytorque` (Torque Game Engine
+Python bindings), which must be compiled from source on Linux — see below.
 
 ## Installation
 1. Install MoM and update it
@@ -119,6 +121,77 @@ To bypass the `master.minionsofmirth.net` issue, you can edit `C:\Windows\System
 2. Click `Register`
 3. Enter some details - the email is not currently used
 4. A windows with the account's password will appear
+
+## Running on Linux
+
+For a complete end-to-end guide (prerequisites, game files, server startup,
+client setup, account creation) see **[LINUX.md](LINUX.md)**.
+
+Quick-start summary below.
+
+## Running the Server on Arch Linux
+
+The four pure-Python server components (MasterServer, GMServer, CharacterServer,
+WorldManager) run on Arch Linux without requiring the Torque Engine.
+
+### 1. Install prerequisites
+
+```bash
+sudo pacman -S python2 python2-pip
+pip2 install -r requirements.txt
+```
+
+### 2. Copy game files
+
+You need a copy of the Minions of Mirth installation (from a Windows machine or
+via Wine). Point `MOM_INSTALL` at that directory and run `Install.py` once:
+
+```bash
+export MOM_INSTALL=/path/to/MinionsOfMirthUW
+python2 Install.py -mom-install-dir="$MOM_INSTALL"
+```
+
+### 3. Start the server
+
+```bash
+./run_server_arch.sh
+```
+
+This opens each server component in its own terminal window (tries
+`gnome-terminal`, `konsole`, `xterm` in that order). If no graphical terminal
+is available the processes run in the background and log to `./logs/`.
+
+You can pass a custom game config as the first argument:
+
+```bash
+./run_server_arch.sh gameconfig=mom.cfg
+```
+
+### Client on Linux
+
+The game client (`Client.pyw`) requires `pytge` (Torque Game Engine Python
+bindings), which is a compiled C extension that must be built from the Torque
+Engine source.
+
+Once `pytge` is on your `PYTHONPATH`, use the provided helper script:
+
+```bash
+./run_client_arch.sh
+```
+
+The script checks for `python2`, `pytge`, and the game files before launching
+`Client.pyw` with the correct environment.  If `pytge` is not found it prints
+step-by-step build instructions.
+
+**Easier alternative:** run the Windows MoM client via Wine:
+
+```bash
+wine 'C:\Program Files (x86)\MinionsOfMirthUW\Mirth.exe'
+```
+
+Or run the client on a Windows machine and point `master.minionsofmirth.net`
+at your Linux server's IP (see
+[Running the original MoM client](#running-the-original-mom-client) above).
 
 ## What's not working?
 * Grants - They're not in the TMMOKit, and it's not something I remember from when I used to play... Seems to allow you to be gifted money, monsters... Maybe a GM tool?
