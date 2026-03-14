@@ -122,6 +122,13 @@ To bypass the `master.minionsofmirth.net` issue, you can edit `C:\Windows\System
 3. Enter some details - the email is not currently used
 4. A windows with the account's password will appear
 
+## Running on Linux
+
+For a complete end-to-end guide (prerequisites, game files, server startup,
+client setup, account creation) see **[LINUX.md](LINUX.md)**.
+
+Quick-start summary below.
+
 ## Running the Server on Arch Linux
 
 The four pure-Python server components (MasterServer, GMServer, CharacterServer,
